@@ -69,7 +69,7 @@ class GraphAE(nn.Module):
 
     def forward(self, x, edge_index, edge_attr=None):
         z = self.encoder(x, edge_index,edge_attr)
-
+ 
         if self.decoder_type == "dot":
             adj_pred = torch.sigmoid(z @ z.T)  # 기존 내적 방식
         else:
