@@ -8,8 +8,8 @@ from simple_gae_data import DATASET
 
 
 # ── 설정 ──────────────────────────────────────────
-ENCODER_TYPE = "GAT"    # "GCN" 또는 "GAT"
-IN_CHANNELS  = 16
+ENCODER_TYPE = "GCN"    # "GCN" 또는 "GAT"
+IN_CHANNELS  = 2
 HIDDEN       = 64
 LATENT_DIM   = 16 # 16
 EPOCHS       = 30000
