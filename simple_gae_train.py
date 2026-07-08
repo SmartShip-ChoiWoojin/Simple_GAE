@@ -8,8 +8,8 @@ from simple_gae_data import DATASET
 
 
 # ── 설정 ──────────────────────────────────────────
-ENCODER_TYPE = "GAT"    # "GCN" 또는 "GAT"
-IN_CHANNELS  = 16
+ENCODER_TYPE = "GCN"    # "GCN" 또는 "GAT"
+IN_CHANNELS  = 2
 HIDDEN       = 64
 LATENT_DIM   = 16 # 16
 EPOCHS       = 30000
@@ -142,7 +142,7 @@ def train():
 
     with torch.no_grad():
         data        = DATASET[0].to(DEVICE)
-        N = data.size(0)
+        N = data.x.size(0)
 
         adj_pred, _ = model(data.x, data.edge_index, data.edge_attr)
         adj_true    = to_dense_adj(data.edge_index,
