@@ -142,7 +142,7 @@ def train():
 
     with torch.no_grad():
         data        = DATASET[0].to(DEVICE)
-        N = data.size(0)
+        N = data.x.size(0)
 
         adj_pred, _ = model(data.x, data.edge_index, data.edge_attr)
         adj_true    = to_dense_adj(data.edge_index,

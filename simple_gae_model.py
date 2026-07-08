@@ -15,7 +15,7 @@ class GCNEncoder(nn.Module):
         self.bn1   = nn.BatchNorm1d(hidden)
         self.bn2   = nn.BatchNorm1d(hidden)
 
-    def forward(self, x, edge_index):
+    def forward(self, x, edge_index,edge_attr = None):
         x = F.relu(self.bn1(self.conv1(x, edge_index)))
         x = F.relu(self.bn2(self.conv2(x, edge_index)))
         return self.conv3(x, edge_index)
