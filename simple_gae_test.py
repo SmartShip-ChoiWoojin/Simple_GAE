@@ -9,7 +9,7 @@ from torch_geometric.utils import to_dense_adj
 from simple_gae_train import (ENCODER_TYPE, IN_CHANNELS,
                                HIDDEN, LATENT_DIM, SAVE_PATH,DECODER_TYPE,compute_loss)
 
-THRESHOLD = 0.5
+THRESHOLD = 0.99
 DEVICE    = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 

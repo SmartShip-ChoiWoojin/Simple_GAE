@@ -8,7 +8,7 @@ from simple_gae_data import DATASET
 
 
 # ── 설정 ──────────────────────────────────────────
-ENCODER_TYPE = "GCN"    # "GCN" 또는 "GAT"
+ENCODER_TYPE = "GAT"    # "GCN" 또는 "GAT"
 IN_CHANNELS  = 2
 HIDDEN       = 64
 LATENT_DIM   = 16 # 16
@@ -136,7 +136,22 @@ def train():
     
     # ── 마지막 epoch adj_pred 출력 ──────────────────
     model.load_state_dict(torch.load(SAVE_PATH, map_location=DEVICE))
+
+    # ────────────train/ eval 모드 loss 차이 비교 (원인이 batch normalization 이라면?)──────────
+    data_debug = DATASET[0].to(DEVICE)
+
+    model.train()
+    with torch.no_grad():
+        adj_pred_train, _ = model(data_debug.x, data_debug.edge_index, data_debug.edge_attr)
+        loss_train = compute_loss(adj_pred_train, data_debug.edge_index, data_debug.x.size(0))
+        print(f"train 모드 loss: {loss_train.item():.6f}")
+
     model.eval()
+    with torch.no_grad():
+        adj_pred_eval, _ = model(data_debug.x, data_debug.edge_index, data_debug.edge_attr)
+        loss_eval = compute_loss(adj_pred_eval, data_debug.edge_index, data_debug.x.size(0))
+        print(f"eval 모드 loss: {loss_eval.item():.6f}")
+    # ─────────────────────────────────────────────────
 
     torch.set_printoptions(precision=5, sci_mode=False) 
 
